@@ -70,6 +70,50 @@ h1{font-size:clamp(38px,9vw,72px);letter-spacing:5px;margin:15px 0 8px;font-weig
 #introScreen.hide{opacity:0;pointer-events:none}
 @media(max-width:560px){.page{padding:15px 12px 45px}.section{padding:19px 15px}.grid{gap:7px}.stat{padding:14px 5px}.stat span{font-size:9px;letter-spacing:1px}.hero{padding:45px 8px 35px}h1{letter-spacing:3px}}
 @media print{body{background:white;color:#111}.page,.topline,.hero,.section{display:none!important}#award{display:block!important;color:#111;background:white;border:3px double #9a7838}.award p{color:#333}}
+
+/* FULL GOTHAM / BATMAN THEME — applies after the intro too */
+body{
+  background:#05080f url("https://images.hdqwalls.com/download/batman-gotham-knight-hero-4k-zx-3840x2160.jpg") center center / cover fixed no-repeat;
+}
+body:before{
+  z-index:0;
+  background:linear-gradient(180deg,rgba(3,7,14,.76),rgba(4,8,15,.90) 48%,rgba(3,6,12,.96));
+}
+body:after{z-index:0;opacity:.10;background-size:48px 48px}
+.page{position:relative;z-index:1}
+.topline{border-top:1px solid var(--line);text-shadow:0 0 12px #d7b56d66}
+.hero{
+  background:radial-gradient(ellipse at 50% 8%,rgba(215,181,109,.16),transparent 42%),linear-gradient(180deg,rgba(5,10,18,.30),rgba(5,10,18,.08));
+  border-bottom:1px solid var(--line);
+}
+.hero:before{
+  content:"🦇";position:absolute;left:50%;top:10px;transform:translateX(-50%);
+  font-size:clamp(150px,38vw,300px);line-height:1;color:#d7b56d;
+  opacity:.055;filter:drop-shadow(0 0 24px #d7b56d);pointer-events:none;
+}
+.hero>*{position:relative;z-index:1}
+.bat-mark{font-size:68px;text-shadow:0 0 12px #f0d99d,0 0 34px #d7b56d99,0 0 70px #d7b56d66}
+.section{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(13,22,34,.94),rgba(5,10,18,.92));
+  border:1px solid rgba(215,181,109,.42);
+  box-shadow:0 16px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(240,217,157,.08);
+}
+.section:after{
+  content:"🦇";position:absolute;right:13px;top:10px;font-size:34px;
+  opacity:.075;filter:drop-shadow(0 0 12px #d7b56d);pointer-events:none;
+}
+.section>*{position:relative;z-index:1}
+.section h2{text-shadow:0 0 14px rgba(215,181,109,.25)}
+.stat,.task{background:rgba(3,8,15,.78);border-color:rgba(215,181,109,.28);box-shadow:inset 0 0 18px rgba(0,0,0,.25)}
+.stat strong{ text-shadow:0 0 18px rgba(240,217,157,.28) }
+.btn{box-shadow:0 0 14px rgba(215,181,109,.08);border-radius:3px}
+.btn.primary{box-shadow:0 0 18px rgba(215,181,109,.25)}
+.travel{background:linear-gradient(120deg,rgba(7,15,26,.95),rgba(23,34,49,.88));box-shadow:inset 4px 0 20px rgba(215,181,109,.06)}
+.award{box-shadow:0 0 32px rgba(215,181,109,.12),inset 0 0 35px rgba(215,181,109,.05)}
+.footer{color:#9b8b69;text-shadow:0 0 12px rgba(215,181,109,.25)}
+@media(max-width:560px){body{background-attachment:scroll}.hero:before{top:28px}}
+
 </style>
 </head>
 <body>
@@ -326,9 +370,4 @@ function newTransmission() {
 function openAward() {
   $("award").classList.toggle("show");
   if ($("award").classList.contains("show")) {
-    $("award").scrollIntoView({behavior:"smooth", block:"center"});
-  }
-}
-</script>
-</body>
-</html>
+    $("award").scrollIntoView({behavior:"smooth", block:"cent
