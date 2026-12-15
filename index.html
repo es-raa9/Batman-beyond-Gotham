@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Gotham | Classified File</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ color:#edf1ef;
+ background:#101b20;
+ font-family:Georgia,serif;
+}
+.hero{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:30px 20px;
+ background:
+ linear-gradient(rgba(5,12,17,.62),rgba(5,12,17,.94)),
+ url('gotham.jpg') center/cover no-repeat,
+ linear-gradient(145deg,#263c40,#101820);
+}
+.tag{
+ color:#c4aa73;
+ letter-spacing:4px;
+ font:12px Arial;
+ border:1px solid #8b7955;
+ padding:9px 15px;
+}
+h1{
+ font-size:clamp(38px,10vw,65px);
+ letter-spacing:5px;
+ margin:30px 0 10px;
+}
+.subtitle{
+ color:#c1cccc;
+ letter-spacing:3px;
+ font:12px Arial;
+ line-height:2;
+}
+button{
+ background:#b49a67;
+ color:#101820;
+ border:0;
+ padding:15px 24px;
+ margin-top:28px;
+ font-weight:bold;
+ letter-spacing:2px;
+ cursor:pointer;
+}
+main{display:none;padding:25px 18px 55px;max-width:700px;margin:auto}
+section{
+ background:#19262b;
+ border:1px solid #435054;
+ padding:24px 20px;
+ margin:22px 0;
+}
+h2{
+ color:#d0b47b;
+ letter-spacing:2px;
+ font-size:21px;
+}
+p{line-height:1.9;color:#d3dcda}
+.small{font:11px Arial;letter-spacing:3px;color:#9daead}
+.card{
+ background:#101b20;
+ padding:15px;
+ margin:12px 0;
+ border-left:3px solid #b49a67;
+}
+.day{
+ display:flex;
+ gap:12px;
+ align-items:flex-start;
+ margin:16px 0;
+ line-height:1.6;
+}
+input{accent-color:#b49a67;width:19px;height:19px}
+.gold{color:#d7bd83}
+.center{text-align:center}
+footer{
+ text-align:center;
+ padding:35px 10px;
+ color:#9aabaa;
+ font:11px Arial;
+ letter-spacing:2px;
+}
+a{color:#d9c18d}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+ <div class="tag">WAYNE ENTERPRISES • CLASSIFIED</div>
+ <h1>THE DARK KNIGHT</h1>
+ <div class="subtitle">
+  FILE NO. 002<br>
+  OPERATION: RISE AGAIN
+ </div>
+ <p class="center">Some battles are won by simply refusing to give up.</p>
+ <button onclick="openFile()">ACCESS CLASSIFIED FILE</button>
+ <div class="small" style="margin-top:35px">AUTHORIZED PERSONNEL ONLY</div>
+</div>
+
+<main id="file">
+
+ <div class="center">
+  <div class="small">WELCOME BACK, BATMAN</div>
+  <h2>YOUR STORY IS NOT OVER.</h2>
+  <p>Take a breath. This mission is different.</p>
+ </div>
+
+ <section>
+  <div class="small">01 / THE BODY</div>
+  <h2>PROGRESS IS NOT ALWAYS VISIBLE</h2>
+  <p>
+   You look at the mirror and sometimes feel that
+   nothing has changed. But don't let one reflection
+   define all your effort.
+  </p>
+  <p>
+   Your worth was never measured by muscles,
+   measurements, or how quickly results appear.
+   Keep training because you love becoming stronger,
+   not because you have to prove something.
+  </p>
+  <p class="gold">Consistency is a quiet kind of victory.</p>
+ </section>
+
+ <section>
+  <div class="small">02 / THE MIND</div>
+  <h2>THE FINAL FIVE</h2>
+  <p>
+   Five days. One step at a time.
+   You don't need a perfect day. You just need
+   to begin.
+  </p>
+
+  <div class="day">
+   <input type="checkbox">
+   <div><b>DAY 01 — RESTART</b><br>15 minutes of focused studying. Just begin.</div>
+  </div>
+  <div class="day">
+   <input type="checkbox">
+   <div><b>DAY 02 — BUILD</b><br>Two 20-minute sessions with a short break.</div>
+  </div>
+  <div class="day">
+   <input type="checkbox">
+   <div><b>DAY 03 — FOCUS</b><br>Review an important topic and solve questions.</div>
+  </div>
+  <div class="day">
+   <input type="checkbox">
+   <div><b>DAY 04 — PREPARE</b><br>Practice with exam-style questions.</div>
+  </div>
+  <div class="day">
+   <input type="checkbox">
+   <div><b>DAY 05 — FINAL CALL</b><br>Review key points, stay calm and get some sleep.</div>
+  </div>
+
+  <p class="gold">
+   Small progress is still progress. No guilt. No giving up.
+  </p>
+ </section>
+
+ <section>
+  <div class="small">03 / THE DREAM</div>
+  <h2>BEYOND GOTHAM</h2>
+  <h1 class="center" style="font-size:42px">GERMANY 🇩🇪</h1>
+  <p>
+   One day, you'll look back at these difficult days
+   from a completely different place.
+  </p>
+  <p>
+   A new city. New opportunities. New beginnings.
+   The dream you've been carrying deserves a chance.
+  </p>
+  <p class="gold center">Your next chapter is waiting.</p>
+ </section>
+
+ <section>
+  <div class="small">04 / A PERSONAL TRANSMISSION</div>
+  <h2>HEY, BATMAN.</h2>
+  <p>
+   I know things haven't been easy lately.
+   Maybe you're not seeing the results you want.
+   Maybe studying feels harder than ever.
+  </p>
+  <p>
+   But please don't let a difficult chapter convince
+   you that your whole story is going wrong.
+  </p>
+  <p>
+   You are more than your reflection in the mirror,
+   more than your grades, and more than your
+   worst days.
+  </p>
+  <p>
+   Take your time. Breathe. Start again.
+   You don't have to win every battle today.
+  </p>
+  <p class="gold">
+   Even Batman needs a moment to breathe.
+   And that doesn't make him any less of a hero.
+  </p>
+  <p class="center">— Someone who believes in the real Batman.</p>
+ </section>
+
+ <div class="center">
+  <h2>MISSION STATUS</h2>
+  <p>NOT OVER. NOT EVEN CLOSE.</p>
+  <div class="gold" style="font-size:22px;letter-spacing:4px">
+   RISE AGAIN.
+  </div>
+ </div>
+
+</main>
+
+<footer>
+ GOTHAM CITY • WAYNE ENTERPRISES<br><br>
+ END OF TRANSMISSION
+</footer>
+
+<script>
+function openFile(){
+ document.querySelector('.hero').style.display='none';
+ document.getElementById('file').style.display='block';
+ window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
