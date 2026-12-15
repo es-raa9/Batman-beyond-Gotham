@@ -4,237 +4,320 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beyond Gotham | Classified File</title>
+<title>Beyond Gotham | Classified Mission</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  color:#edf1ef;
- background:#101b20;
+ background:#080d18;
  font-family:Georgia,serif;
 }
-.hero{
+.page{
  min-height:100vh;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- text-align:center;
- padding:30px 20px;
+ padding:25px 16px 50px;
  background:
- linear-gradient(rgba(5,12,17,.62),rgba(5,12,17,.94)),
- url('gotham.jpg') center/cover no-repeat,
- linear-gradient(145deg,#263c40,#101820);
+ radial-gradient(ellipse at 50% 20%,#26364d 0%,transparent 55%),
+ linear-gradient(180deg,#101b2b,#080d18 75%);
 }
-.tag{
- color:#c4aa73;
- letter-spacing:4px;
- font:12px Arial;
- border:1px solid #8b7955;
- padding:9px 15px;
+.container{max-width:760px;margin:auto}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ border-bottom:1px solid #526176;
+ padding:12px 0 20px;
 }
-h1{
- font-size:clamp(38px,10vw,65px);
- letter-spacing:5px;
- margin:30px 0 10px;
-}
-.subtitle{
- color:#c1cccc;
- letter-spacing:3px;
- font:12px Arial;
- line-height:2;
-}
+.logo{letter-spacing:4px;color:#d8b86a;font-size:13px}
+.status{font-size:11px;color:#91a2b7}
+.hero{text-align:center;padding:65px 10px 45px}
+.eyebrow{color:#d8b86a;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(35px,8vw,62px);margin:18px 0 10px}
+h1 span{color:#d8b86a}
+.subtitle{color:#aab7c8;line-height:1.8}
 button{
- background:#b49a67;
- color:#101820;
- border:0;
- padding:15px 24px;
- margin-top:28px;
- font-weight:bold;
- letter-spacing:2px;
- cursor:pointer;
+ background:#d8b86a;color:#101722;
+ border:0;padding:13px 20px;
+ font-weight:bold;letter-spacing:1px;
+ cursor:pointer;margin:7px;border-radius:3px;
 }
-main{display:none;padding:25px 18px 55px;max-width:700px;margin:auto}
+button.secondary{
+ background:transparent;color:#d8b86a;
+ border:1px solid #d8b86a;
+}
 section{
- background:#19262b;
- border:1px solid #435054;
- padding:24px 20px;
- margin:22px 0;
+ border:1px solid #39495d;
+ background:#111c2b;
+ padding:22px;margin:18px 0;
+ border-radius:5px;
 }
-h2{
- color:#d0b47b;
- letter-spacing:2px;
- font-size:21px;
+h2{color:#d8b86a;font-size:22px}
+p{line-height:1.8;color:#c2ccda}
+.small{font-size:12px;color:#91a2b7}
+.timer{
+ font-size:48px;text-align:center;
+ color:#e6c879;margin:20px 0;
 }
-p{line-height:1.9;color:#d3dcda}
-.small{font:11px Arial;letter-spacing:3px;color:#9daead}
-.card{
- background:#101b20;
- padding:15px;
- margin:12px 0;
- border-left:3px solid #b49a67;
+.progress{
+ height:8px;background:#29384b;
+ border-radius:10px;overflow:hidden;
 }
-.day{
- display:flex;
- gap:12px;
- align-items:flex-start;
- margin:16px 0;
- line-height:1.6;
+.progress div{
+ height:100%;width:0;background:#d8b86a;
+ transition:.3s;
 }
-input{accent-color:#b49a67;width:19px;height:19px}
-.gold{color:#d7bd83}
-.center{text-align:center}
-footer{
- text-align:center;
- padding:35px 10px;
- color:#9aabaa;
- font:11px Arial;
- letter-spacing:2px;
+.task{
+ display:block;padding:12px 0;
+ border-bottom:1px solid #344357;
+ color:#d5dce6;
 }
-a{color:#d9c18d}
+.task input{margin-right:10px;accent-color:#d8b86a}
+#certificate{
+ display:none;
+ background:#f4eedc;color:#252525;
+ border:9px double #9b7937;
+ padding:28px 18px;text-align:center;
+ margin-top:20px;
+}
+#certificate h2{color:#876523;font-size:27px}
+#certificate p{color:#333}
+.award-name{font-size:27px;font-weight:bold}
+footer{text-align:center;color:#718197;font-size:12px;padding:35px 0}
+@media print{
+ body{background:white}
+ body *{visibility:hidden}
+ #certificate,#certificate *{visibility:visible}
+ #certificate{
+  display:block!important;
+  position:absolute;left:0;top:0;width:100%;
+  margin:0;
+ }
+}
 </style>
 </head>
 
 <body>
+<div class="page">
+<div class="container">
+
+<header>
+ <div class="logo">WAYNE ENTERPRISES</div>
+ <div class="status">CLASSIFIED FILE // 001</div>
+</header>
 
 <div class="hero">
- <div class="tag">WAYNE ENTERPRISES • CLASSIFIED</div>
- <h1>THE DARK KNIGHT</h1>
- <div class="subtitle">
-  FILE NO. 002<br>
-  OPERATION: RISE AGAIN
- </div>
- <p class="center">Some battles are won by simply refusing to give up.</p>
- <button onclick="openFile()">ACCESS CLASSIFIED FILE</button>
- <div class="small" style="margin-top:35px">AUTHORIZED PERSONNEL ONLY</div>
+ <div class="eyebrow">GOTHAM NEEDS YOU</div>
+ <h1>BEYOND <span>GOTHAM</span></h1>
+ <p class="subtitle">
+ A new mission. A stronger mindset.<br>
+ This is your story, Batman.
+ </p>
+ <button onclick="startMission()">INITIALIZE MISSION</button>
 </div>
 
-<main id="file">
+<section>
+ <div class="eyebrow">MISSION BRIEFING</div>
+ <h2>Stronger than the Mirror</h2>
+ <p>
+ Batman, not every victory is visible in the mirror.
+ Sometimes progress is showing up when you feel tired,
+ trying again after a difficult day, and refusing to give up.
+ </p>
+ <p>
+ Your body, your mind, and your effort deserve appreciation.
+ Don't let one bad day convince you that nothing is changing.
+ </p>
+</section>
 
- <div class="center">
-  <div class="small">WELCOME BACK, BATMAN</div>
-  <h2>YOUR STORY IS NOT OVER.</h2>
-  <p>Take a breath. This mission is different.</p>
+<section>
+ <div class="eyebrow">TRAINING PROTOCOL</div>
+ <h2>Ten Minutes. One Beginning.</h2>
+ <p>ابدأ بعشر دقائق مذاكرة فقط. مش مطلوب منك تكون مثالي، المطلوب تبدأ.</p>
+ <div class="timer" id="timer">10:00</div>
+ <div style="text-align:center">
+  <button onclick="startStudy()">START</button>
+  <button class="secondary" onclick="pauseStudy()">PAUSE</button>
+  <button class="secondary" onclick="resetStudy()">RESET</button>
+ </div>
+ <p class="small" id="studyMessage" style="text-align:center">
+ Your focus session is waiting.
+ </p>
+</section>
+
+<section>
+ <div class="eyebrow">TRAINING ARCHIVE</div>
+ <h2>Small Victories Count</h2>
+ <label class="task"><input type="checkbox"> Complete a study session.</label>
+ <label class="task"><input type="checkbox"> Take care of your body.</label>
+ <label class="task"><input type="checkbox"> Get enough rest.</label>
+ <label class="task"><input type="checkbox"> Appreciate one thing you improved.</label>
+</section>
+
+<section>
+ <div class="eyebrow">FIVE-DAY CHALLENGE</div>
+ <h2>The Comeback Protocol</h2>
+ <p id="countdown">Your mission begins when you press Initialize Mission.</p>
+
+ <div id="days">
+  <label class="task"><input type="checkbox" class="day"> Day 1 — Start, even if it's difficult.</label>
+  <label class="task"><input type="checkbox" class="day"> Day 2 — Focus on consistency.</label>
+  <label class="task"><input type="checkbox" class="day"> Day 3 — Give yourself credit.</label>
+  <label class="task"><input type="checkbox" class="day"> Day 4 — Keep moving forward.</label>
+  <label class="task"><input type="checkbox" class="day"> Day 5 — Finish what you started.</label>
  </div>
 
- <section>
-  <div class="small">01 / THE BODY</div>
-  <h2>PROGRESS IS NOT ALWAYS VISIBLE</h2>
-  <p>
-   You look at the mirror and sometimes feel that
-   nothing has changed. But don't let one reflection
-   define all your effort.
-  </p>
-  <p>
-   Your worth was never measured by muscles,
-   measurements, or how quickly results appear.
-   Keep training because you love becoming stronger,
-   not because you have to prove something.
-  </p>
-  <p class="gold">Consistency is a quiet kind of victory.</p>
- </section>
+ <p id="progressText">0 / 5 missions completed</p>
+ <div class="progress"><div id="progressBar"></div></div>
+</section>
 
- <section>
-  <div class="small">02 / THE MIND</div>
-  <h2>THE FINAL FIVE</h2>
-  <p>
-   Five days. One step at a time.
-   You don't need a perfect day. You just need
-   to begin.
-  </p>
+<section style="text-align:center">
+ <div class="eyebrow">INCOMING TRANSMISSION</div>
+ <h2>A Message from Gotham</h2>
+ <p id="message">Even the strongest heroes need a reminder sometimes.</p>
+ <button class="secondary" onclick="newMessage()">OPEN TRANSMISSION</button>
+</section>
 
-  <div class="day">
-   <input type="checkbox">
-   <div><b>DAY 01 — RESTART</b><br>15 minutes of focused studying. Just begin.</div>
-  </div>
-  <div class="day">
-   <input type="checkbox">
-   <div><b>DAY 02 — BUILD</b><br>Two 20-minute sessions with a short break.</div>
-  </div>
-  <div class="day">
-   <input type="checkbox">
-   <div><b>DAY 03 — FOCUS</b><br>Review an important topic and solve questions.</div>
-  </div>
-  <div class="day">
-   <input type="checkbox">
-   <div><b>DAY 04 — PREPARE</b><br>Practice with exam-style questions.</div>
-  </div>
-  <div class="day">
-   <input type="checkbox">
-   <div><b>DAY 05 — FINAL CALL</b><br>Review key points, stay calm and get some sleep.</div>
-  </div>
+<section>
+ <div class="eyebrow">BEYOND THE CITY</div>
+ <h2>There's a World Waiting</h2>
+ <p>
+ One day, you'll walk through old streets beneath beautiful
+ architecture, hear a different language around you,
+ and watch trains carry you toward a city you've never seen.
+ </p>
+ <p>
+ Keep that dream alive. The world is bigger than the walls
+ you're looking at today.
+ </p>
+</section>
 
-  <p class="gold">
-   Small progress is still progress. No guilt. No giving up.
-  </p>
- </section>
+<section style="text-align:center">
+ <div class="eyebrow">A PERSONAL NOTE</div>
+ <h2>Even Batman Needs a Moment</h2>
+ <p>
+ You don't have to win every battle today.
+ Take a breath. Rest when you need to.
+ Then get back up.
+ </p>
+ <p>Gotham believes in you. And so should you.</p>
+</section>
 
- <section>
-  <div class="small">03 / THE DREAM</div>
-  <h2>BEYOND GOTHAM</h2>
-  <h1 class="center" style="font-size:42px">GERMANY 🇩🇪</h1>
-  <p>
-   One day, you'll look back at these difficult days
-   from a completely different place.
-  </p>
-  <p>
-   A new city. New opportunities. New beginnings.
-   The dream you've been carrying deserves a chance.
-  </p>
-  <p class="gold center">Your next chapter is waiting.</p>
- </section>
+<section style="text-align:center">
+ <div class="eyebrow">OFFICIAL RECOGNITION</div>
+ <h2>Your Award Is Ready</h2>
+ <p>There's something waiting for the real Batman.</p>
+ <button onclick="showCertificate()">OPEN YOUR AWARD</button>
 
- <section>
-  <div class="small">04 / A PERSONAL TRANSMISSION</div>
-  <h2>HEY, BATMAN.</h2>
-  <p>
-   I know things haven't been easy lately.
-   Maybe you're not seeing the results you want.
-   Maybe studying feels harder than ever.
-  </p>
-  <p>
-   But please don't let a difficult chapter convince
-   you that your whole story is going wrong.
-  </p>
-  <p>
-   You are more than your reflection in the mirror,
-   more than your grades, and more than your
-   worst days.
-  </p>
-  <p>
-   Take your time. Breathe. Start again.
-   You don't have to win every battle today.
-  </p>
-  <p class="gold">
-   Even Batman needs a moment to breathe.
-   And that doesn't make him any less of a hero.
-  </p>
-  <p class="center">— Someone who believes in the real Batman.</p>
- </section>
-
- <div class="center">
-  <h2>MISSION STATUS</h2>
-  <p>NOT OVER. NOT EVEN CLOSE.</p>
-  <div class="gold" style="font-size:22px;letter-spacing:4px">
-   RISE AGAIN.
-  </div>
+ <div id="certificate">
+  <div style="letter-spacing:4px">GOTHAM HEROES ACADEMY</div>
+  <h2>CERTIFICATE OF EXCELLENCE</h2>
+  <p>This certificate is proudly presented to</p>
+  <div class="award-name">BATMAN MINA</div>
+  <p>In recognition of outstanding courage, determination, and legendary spirit.</p>
+  <h2>WORLD'S NUMBER ONE</h2>
+  <p>First in the world. Always a legend.</p>
+  <p style="font-size:12px">GOTHAM CITY • CLASSIFIED HONOR</p>
+  <button onclick="window.print()">PRINT / SAVE PDF</button>
  </div>
-
-</main>
+</section>
 
 <footer>
- GOTHAM CITY • WAYNE ENTERPRISES<br><br>
- END OF TRANSMISSION
+ WAYNE ENTERPRISES © GOTHAM CITY<br>
+ A mission made for the one and only Batman.
 </footer>
 
+</div>
+</div>
+
 <script>
-function openFile(){
- document.querySelector('.hero').style.display='none';
- document.getElementById('file').style.display='block';
- window.scrollTo(0,0);
+let studySeconds=600;
+let studyInterval=null;
+let missionDeadline=localStorage.getItem("batmanDeadline");
+
+function startMission(){
+ if(!missionDeadline){
+  missionDeadline=Date.now()+5*24*60*60*1000;
+  localStorage.setItem("batmanDeadline",missionDeadline);
+ }
+ updateCountdown();
+ document.getElementById("countdown").scrollIntoView({behavior:"smooth"});
+}
+
+function updateCountdown(){
+ if(!missionDeadline)return;
+ let left=Number(missionDeadline)-Date.now();
+ if(left<=0){
+  document.getElementById("countdown").textContent="Mission time is over. The comeback continues!";
+  return;
+ }
+ let d=Math.floor(left/86400000);
+ let h=Math.floor((left%86400000)/3600000);
+ let m=Math.floor((left%3600000)/60000);
+ document.getElementById("countdown").textContent=
+ "Time remaining: "+d+" days, "+h+" hours, "+m+" minutes";
+}
+setInterval(updateCountdown,30000);
+updateCountdown();
+
+function renderTimer(){
+ let min=Math.floor(studySeconds/60);
+ let sec=studySeconds%60;
+ document.getElementById("timer").textContent=
+ String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+}
+function startStudy(){
+ if(studyInterval)return;
+ if(studySeconds<=0)studySeconds=600;
+ document.getElementById("studyMessage").textContent="Stay focused. You've got this.";
+ studyInterval=setInterval(()=>{
+  studySeconds--;
+  renderTimer();
+  if(studySeconds<=0){
+   clearInterval(studyInterval);
+   studyInterval=null;
+   document.getElementById("studyMessage").textContent=
+   "Mission accomplished! Take a five-minute break. 🦇";
+   alert("Well done, Batman! Ten minutes completed.");
+  }
+ },1000);
+}
+function pauseStudy(){
+ clearInterval(studyInterval);
+ studyInterval=null;
+ document.getElementById("studyMessage").textContent="Session paused.";
+}
+function resetStudy(){
+ pauseStudy();
+ studySeconds=600;
+ renderTimer();
+ document.getElementById("studyMessage").textContent="Ready when you are.";
+}
+
+const days=document.querySelectorAll(".day");
+days.forEach(day=>day.addEventListener("change",updateProgress));
+function updateProgress(){
+ let done=[...days].filter(x=>x.checked).length;
+ document.getElementById("progressText").textContent=
+ done+" / 5 missions completed";
+ document.getElementById("progressBar").style.width=(done/5*100)+"%";
+}
+
+const messages=[
+ "Progress is progress, even when nobody notices it.",
+ "You are allowed to start small. Just don't stop.",
+ "Discipline is built one ordinary day at a time.",
+ "Your dreams deserve your patience.",
+ "A difficult chapter doesn't mean a bad story.",
+ "Rest is not surrender. It's part of the mission."
+];
+function newMessage(){
+ let i=Math.floor(Math.random()*messages.length);
+ document.getElementById("message").textContent=messages[i];
+}
+function showCertificate(){
+ document.getElementById("certificate").style.display="block";
+ document.getElementById("certificate").scrollIntoView({behavior:"smooth"});
 }
 </script>
-
 </body>
 </html>
