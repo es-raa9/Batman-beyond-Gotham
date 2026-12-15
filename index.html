@@ -1,322 +1,387 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beyond Gotham | Classified Mission</title>
-
 <style>
 *{box-sizing:border-box}
+:root{
+  --gold:#f0c75e;--gold-soft:#b99545;--ink:#070b12;
+  --panel:rgba(10,17,29,.88);--line:rgba(240,199,94,.32);
+  --muted:#aab7c8;--white:#f0f3f7;
+}
+html{scroll-behavior:smooth}
 body{
- margin:0;
- color:#edf1ef;
- background:#080d18;
- font-family:Georgia,serif;
+  margin:0;color:var(--white);font-family:Georgia,serif;
+  background:#05080e;min-height:100vh;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse at 50% 16%,rgba(43,67,91,.62),transparent 48%),
+    radial-gradient(ellipse at 85% 75%,rgba(111,82,30,.13),transparent 35%),
+    linear-gradient(180deg,#111d2d 0%,#080e18 48%,#03060b 100%);
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.32;
+  background:
+    linear-gradient(to top,rgba(2,4,8,.98) 0 12%,transparent 42%),
+    repeating-linear-gradient(90deg,transparent 0 35px,rgba(255,255,255,.018) 36px 37px);
 }
 .page{
- min-height:100vh;
- padding:25px 16px 50px;
- background:
- radial-gradient(ellipse at 50% 20%,#26364d 0%,transparent 55%),
- linear-gradient(180deg,#101b2b,#080d18 75%);
+  min-height:100vh;padding:22px 15px 45px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(5,9,16,.08),rgba(3,6,11,.62)),
+    repeating-linear-gradient(90deg,transparent 0 7%,rgba(255,255,255,.012) 7.1% 7.2%);
 }
-.container{max-width:760px;margin:auto}
+.page:before{
+  content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:-1;opacity:.72;
+  background:
+    linear-gradient(to top,#030509 0 8%,transparent 8%),
+    repeating-linear-gradient(90deg,
+      transparent 0 2.5%,#050910 2.5% 5.5%,transparent 5.5% 7%,
+      #070c15 7% 11%,transparent 11% 13%),
+    linear-gradient(to top,#070c15,#0a1220);
+  clip-path:polygon(0 32%,4% 32%,4% 12%,8% 12%,8% 40%,12% 40%,12% 5%,16% 5%,16% 29%,20% 29%,20% 18%,24% 18%,24% 45%,29% 45%,29% 8%,34% 8%,34% 34%,38% 34%,38% 15%,43% 15%,43% 42%,48% 42%,48% 2%,53% 2%,53% 31%,58% 31%,58% 13%,63% 13%,63% 39%,68% 39%,68% 7%,73% 7%,73% 34%,78% 34%,78% 17%,83% 17%,83% 43%,88% 43%,88% 10%,93% 10%,93% 30%,100% 30%,100% 100%,0 100%);
+}
+.container{max-width:780px;margin:auto;position:relative}
 header{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
- border-bottom:1px solid #526176;
- padding:12px 0 20px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border-bottom:1px solid var(--line);padding:12px 0 18px;
 }
-.logo{letter-spacing:4px;color:#d8b86a;font-size:13px}
-.status{font-size:11px;color:#91a2b7}
-.hero{text-align:center;padding:65px 10px 45px}
-.eyebrow{color:#d8b86a;letter-spacing:4px;font-size:12px}
-h1{font-size:clamp(35px,8vw,62px);margin:18px 0 10px}
-h1 span{color:#d8b86a}
-.subtitle{color:#aab7c8;line-height:1.8}
+.logo{letter-spacing:3px;color:var(--gold);font-size:12px}
+.status{font-size:10px;color:#9aabc0;letter-spacing:1px;text-align:right}
+.hero{text-align:center;padding:54px 10px 34px}
+.bat-symbol{font-size:35px;color:var(--gold);filter:drop-shadow(0 0 14px rgba(240,199,94,.35))}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px}
+h1{font-size:clamp(36px,8vw,64px);margin:12px 0 8px;letter-spacing:2px}
+h1 span{color:var(--gold);text-shadow:0 0 22px rgba(240,199,94,.18)}
+.subtitle{color:#b8c4d3;line-height:1.8}
 button{
- background:#d8b86a;color:#101722;
- border:0;padding:13px 20px;
- font-weight:bold;letter-spacing:1px;
- cursor:pointer;margin:7px;border-radius:3px;
+  background:var(--gold);color:#111722;border:1px solid var(--gold);
+  padding:12px 18px;font-weight:bold;letter-spacing:1px;cursor:pointer;
+  margin:6px 4px;border-radius:2px;transition:.2s;
 }
-button.secondary{
- background:transparent;color:#d8b86a;
- border:1px solid #d8b86a;
-}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button.secondary{background:rgba(5,10,18,.35);color:var(--gold);border:1px solid var(--gold-soft)}
 section{
- border:1px solid #39495d;
- background:#111c2b;
- padding:22px;margin:18px 0;
- border-radius:5px;
+  border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);
+  padding:21px;margin:17px 0;border-radius:4px;
+  box-shadow:0 12px 35px rgba(0,0,0,.22);
 }
-h2{color:#d8b86a;font-size:22px}
-p{line-height:1.8;color:#c2ccda}
-.small{font-size:12px;color:#91a2b7}
-.timer{
- font-size:48px;text-align:center;
- color:#e6c879;margin:20px 0;
+h2{color:var(--gold);font-size:21px;margin:12px 0}
+p{line-height:1.8;color:#c5cfdb}
+.small{font-size:12px;color:#96a7bc}
+.timer{font-size:clamp(38px,10vw,52px);text-align:center;color:var(--gold);margin:18px 0;font-variant-numeric:tabular-nums}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat-card{
+  border:1px solid rgba(240,199,94,.28);background:rgba(3,8,15,.58);
+  padding:14px 10px;text-align:center;min-width:0;
 }
-.progress{
- height:8px;background:#29384b;
- border-radius:10px;overflow:hidden;
-}
-.progress div{
- height:100%;width:0;background:#d8b86a;
- transition:.3s;
-}
-.task{
- display:block;padding:12px 0;
- border-bottom:1px solid #344357;
- color:#d5dce6;
-}
-.task input{margin-right:10px;accent-color:#d8b86a}
+.stat-label{font-size:10px;letter-spacing:1.5px;color:#aebbd0;line-height:1.5}
+.stat-number{font-size:clamp(20px,5vw,27px);color:var(--gold);margin-top:8px;font-variant-numeric:tabular-nums}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0}
+.count-box{background:rgba(3,8,15,.7);border:1px solid rgba(240,199,94,.25);padding:11px 4px;text-align:center}
+.count-box strong{display:block;color:var(--gold);font-size:clamp(21px,5vw,29px);font-variant-numeric:tabular-nums}
+.count-box span{display:block;color:#9eacbf;font-size:9px;letter-spacing:1px;margin-top:5px}
+.progress{height:8px;background:#263247;border-radius:10px;overflow:hidden}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#9c7836,var(--gold));transition:.3s}
+.task{display:block;padding:12px 0;border-bottom:1px solid rgba(151,169,192,.18);color:#d5dce6;line-height:1.55}
+.task input{margin-right:10px;accent-color:var(--gold);transform:scale(1.1)}
 #certificate{
- display:none;
- background:#f4eedc;color:#252525;
- border:9px double #9b7937;
- padding:28px 18px;text-align:center;
- margin-top:20px;
+  display:none;background:#f4eedc;color:#252525;border:9px double #9b7937;
+  padding:28px 18px;text-align:center;margin-top:20px;
 }
 #certificate h2{color:#876523;font-size:27px}
 #certificate p{color:#333}
-.award-name{font-size:27px;font-weight:bold}
-footer{text-align:center;color:#718197;font-size:12px;padding:35px 0}
+.award-name{font-size:27px;font-weight:bold;color:#292929}
+footer{text-align:center;color:#8291a6;font-size:11px;padding:30px 0}
+@media(max-width:420px){
+  header{align-items:flex-start}.logo{font-size:10px;letter-spacing:2px}
+  .status{font-size:9px}.hero{padding-top:42px}
+  section{padding:17px 14px}.countdown-grid{gap:5px}
+}
 @media print{
- body{background:white}
- body *{visibility:hidden}
- #certificate,#certificate *{visibility:visible}
- #certificate{
-  display:block!important;
-  position:absolute;left:0;top:0;width:100%;
-  margin:0;
- }
+  body{background:white}
+  body *{visibility:hidden}
+  #certificate,#certificate *{visibility:visible}
+  #certificate{display:block!important;position:absolute;left:0;top:0;width:100%;margin:0}
 }
 </style>
 </head>
-
 <body>
 <div class="page">
 <div class="container">
 
 <header>
- <div class="logo">WAYNE ENTERPRISES</div>
- <div class="status">CLASSIFIED FILE // 001</div>
+  <div class="logo">WAYNE ENTERPRISES</div>
+  <div class="status">CLASSIFIED FILE // 001<br>GOTHAM CITY</div>
 </header>
 
 <div class="hero">
- <div class="eyebrow">GOTHAM NEEDS YOU</div>
- <h1>BEYOND <span>GOTHAM</span></h1>
- <p class="subtitle">
- A new mission. A stronger mindset.<br>
- This is your story, Batman.
- </p>
- <button onclick="startMission()">INITIALIZE MISSION</button>
+  <div class="bat-symbol">🦇</div>
+  <div class="eyebrow">GOTHAM NEEDS YOU</div>
+  <h1>BEYOND <span>GOTHAM</span></h1>
+  <p class="subtitle">A new mission. A stronger mindset.<br>This is your story, Batman.</p>
+  <button onclick="document.getElementById('missionClock').scrollIntoView({behavior:'smooth'})">VIEW YOUR MISSION</button>
 </div>
 
-<section>
- <div class="eyebrow">MISSION BRIEFING</div>
- <h2>Stronger than the Mirror</h2>
- <p>
- Batman, not every victory is visible in the mirror.
- Sometimes progress is showing up when you feel tired,
- trying again after a difficult day, and refusing to give up.
- </p>
- <p>
- Your body, your mind, and your effort deserve appreciation.
- Don't let one bad day convince you that nothing is changing.
- </p>
+<section id="missionClock">
+  <div class="eyebrow">AUTOMATIC MISSION CLOCK</div>
+  <h2>The Five-Day Comeback</h2>
+  <p id="missionStatus">Your five-day mission starts automatically on your first visit.</p>
+  <div class="countdown-grid" aria-label="Time remaining">
+    <div class="count-box"><strong id="days">5</strong><span>DAYS</span></div>
+    <div class="count-box"><strong id="hours">00</strong><span>HOURS</span></div>
+    <div class="count-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+    <div class="count-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+  <div class="eyebrow" style="margin-top:22px">TOTAL TIME SPENT IN GOTHAM</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">TIME ON THIS SITE</div>
+      <div class="stat-number" id="totalTime">00:00:00</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">VISITS RECORDED</div>
+      <div class="stat-number" id="visitCount">1</div>
+    </div>
+  </div>
+  <p class="small" id="timeNote">Your mission clock and visit time are saved in this browser.</p>
 </section>
 
 <section>
- <div class="eyebrow">TRAINING PROTOCOL</div>
- <h2>Ten Minutes. One Beginning.</h2>
- <p>ابدأ بعشر دقائق مذاكرة فقط. مش مطلوب منك تكون مثالي، المطلوب تبدأ.</p>
- <div class="timer" id="timer">10:00</div>
- <div style="text-align:center">
-  <button onclick="startStudy()">START</button>
-  <button class="secondary" onclick="pauseStudy()">PAUSE</button>
-  <button class="secondary" onclick="resetStudy()">RESET</button>
- </div>
- <p class="small" id="studyMessage" style="text-align:center">
- Your focus session is waiting.
- </p>
+  <div class="eyebrow">MISSION BRIEFING</div>
+  <h2>Stronger than the Mirror</h2>
+  <p>Batman, not every victory is visible in the mirror. Sometimes progress is showing up when you feel tired, trying again after a difficult day, and refusing to give up.</p>
+  <p>Your body, your mind, and your effort deserve appreciation. Don't let one bad day convince you that nothing is changing.</p>
 </section>
 
 <section>
- <div class="eyebrow">TRAINING ARCHIVE</div>
- <h2>Small Victories Count</h2>
- <label class="task"><input type="checkbox"> Complete a study session.</label>
- <label class="task"><input type="checkbox"> Take care of your body.</label>
- <label class="task"><input type="checkbox"> Get enough rest.</label>
- <label class="task"><input type="checkbox"> Appreciate one thing you improved.</label>
+  <div class="eyebrow">TRAINING PROTOCOL</div>
+  <h2>Ten Minutes. One Beginning.</h2>
+  <p>ابدأ بعشر دقائق مذاكرة فقط. مش مطلوب منك تكون مثالي، المطلوب تبدأ.</p>
+  <div class="timer" id="timer">10:00</div>
+  <div style="text-align:center">
+    <button onclick="startStudy()">START</button>
+    <button class="secondary" onclick="pauseStudy()">PAUSE</button>
+    <button class="secondary" onclick="resetStudy()">RESET</button>
+  </div>
+  <p class="small" id="studyMessage" style="text-align:center">Your focus session is waiting.</p>
 </section>
 
 <section>
- <div class="eyebrow">FIVE-DAY CHALLENGE</div>
- <h2>The Comeback Protocol</h2>
- <p id="countdown">Your mission begins when you press Initialize Mission.</p>
+  <div class="eyebrow">TRAINING ARCHIVE</div>
+  <h2>Small Victories Count</h2>
+  <label class="task"><input type="checkbox" class="saved-check" data-key="archive0"> Complete a study session.</label>
+  <label class="task"><input type="checkbox" class="saved-check" data-key="archive1"> Take care of your body.</label>
+  <label class="task"><input type="checkbox" class="saved-check" data-key="archive2"> Get enough rest.</label>
+  <label class="task"><input type="checkbox" class="saved-check" data-key="archive3"> Appreciate one thing you improved.</label>
+</section>
 
- <div id="days">
-  <label class="task"><input type="checkbox" class="day"> Day 1 — Start, even if it's difficult.</label>
-  <label class="task"><input type="checkbox" class="day"> Day 2 — Focus on consistency.</label>
-  <label class="task"><input type="checkbox" class="day"> Day 3 — Give yourself credit.</label>
-  <label class="task"><input type="checkbox" class="day"> Day 4 — Keep moving forward.</label>
-  <label class="task"><input type="checkbox" class="day"> Day 5 — Finish what you started.</label>
- </div>
-
- <p id="progressText">0 / 5 missions completed</p>
- <div class="progress"><div id="progressBar"></div></div>
+<section>
+  <div class="eyebrow">FIVE-DAY CHALLENGE</div>
+  <h2>The Comeback Protocol</h2>
+  <p>The countdown begins automatically. One small step at a time.</p>
+  <div id="days">
+    <label class="task"><input type="checkbox" class="day saved-check" data-key="day0"> Day 1 — Start, even if it's difficult.</label>
+    <label class="task"><input type="checkbox" class="day saved-check" data-key="day1"> Day 2 — Focus on consistency.</label>
+    <label class="task"><input type="checkbox" class="day saved-check" data-key="day2"> Day 3 — Give yourself credit.</label>
+    <label class="task"><input type="checkbox" class="day saved-check" data-key="day3"> Day 4 — Keep moving forward.</label>
+    <label class="task"><input type="checkbox" class="day saved-check" data-key="day4"> Day 5 — Finish what you started.</label>
+  </div>
+  <p id="progressText">0 / 5 missions completed</p>
+  <div class="progress"><div id="progressBar"></div></div>
 </section>
 
 <section style="text-align:center">
- <div class="eyebrow">INCOMING TRANSMISSION</div>
- <h2>A Message from Gotham</h2>
- <p id="message">Even the strongest heroes need a reminder sometimes.</p>
- <button class="secondary" onclick="newMessage()">OPEN TRANSMISSION</button>
+  <div class="eyebrow">INCOMING TRANSMISSION</div>
+  <h2>A Message from Gotham</h2>
+  <p id="message">Even the strongest heroes need a reminder sometimes.</p>
+  <button class="secondary" onclick="newMessage()">OPEN TRANSMISSION</button>
 </section>
 
 <section>
- <div class="eyebrow">BEYOND THE CITY</div>
- <h2>There's a World Waiting</h2>
- <p>
- One day, you'll walk through old streets beneath beautiful
- architecture, hear a different language around you,
- and watch trains carry you toward a city you've never seen.
- </p>
- <p>
- Keep that dream alive. The world is bigger than the walls
- you're looking at today.
- </p>
+  <div class="eyebrow">BEYOND THE CITY</div>
+  <h2>There's a World Waiting</h2>
+  <p>One day, you'll walk through old streets beneath beautiful architecture, hear a different language around you, and watch trains carry you toward a city you've never seen.</p>
+  <p>Keep that dream alive. The world is bigger than the walls you're looking at today.</p>
 </section>
 
 <section style="text-align:center">
- <div class="eyebrow">A PERSONAL NOTE</div>
- <h2>Even Batman Needs a Moment</h2>
- <p>
- You don't have to win every battle today.
- Take a breath. Rest when you need to.
- Then get back up.
- </p>
- <p>Gotham believes in you. And so should you.</p>
+  <div class="eyebrow">A PERSONAL NOTE</div>
+  <h2>Even Batman Needs a Moment</h2>
+  <p>You don't have to win every battle today. Take a breath. Rest when you need to. Then get back up.</p>
+  <p>Gotham believes in you. And so should you.</p>
 </section>
 
 <section style="text-align:center">
- <div class="eyebrow">OFFICIAL RECOGNITION</div>
- <h2>Your Award Is Ready</h2>
- <p>There's something waiting for the real Batman.</p>
- <button onclick="showCertificate()">OPEN YOUR AWARD</button>
-
- <div id="certificate">
-  <div style="letter-spacing:4px">GOTHAM HEROES ACADEMY</div>
-  <h2>CERTIFICATE OF EXCELLENCE</h2>
-  <p>This certificate is proudly presented to</p>
-  <div class="award-name">BATMAN MINA</div>
-  <p>In recognition of outstanding courage, determination, and legendary spirit.</p>
-  <h2>WORLD'S NUMBER ONE</h2>
-  <p>First in the world. Always a legend.</p>
-  <p style="font-size:12px">GOTHAM CITY • CLASSIFIED HONOR</p>
-  <button onclick="window.print()">PRINT / SAVE PDF</button>
- </div>
+  <div class="eyebrow">OFFICIAL RECOGNITION</div>
+  <h2>Your Award Is Ready</h2>
+  <p>There's something waiting for the real Batman.</p>
+  <button onclick="showCertificate()">OPEN YOUR AWARD</button>
+  <div id="certificate">
+    <div style="letter-spacing:4px">GOTHAM HEROES ACADEMY</div>
+    <h2>CERTIFICATE OF EXCELLENCE</h2>
+    <p>This certificate is proudly presented to</p>
+    <div class="award-name">BATMAN MINA</div>
+    <p>In recognition of outstanding courage, determination, and legendary spirit.</p>
+    <h2>WORLD'S NUMBER ONE</h2>
+    <p>First in the world. Always a legend.</p>
+    <p style="font-size:12px">GOTHAM CITY • CLASSIFIED HONOR</p>
+    <button onclick="window.print()">PRINT / SAVE PDF</button>
+  </div>
 </section>
 
 <footer>
- WAYNE ENTERPRISES © GOTHAM CITY<br>
- A mission made for the one and only Batman.
+  WAYNE ENTERPRISES © GOTHAM CITY<br>
+  A mission made for the one and only Batman.
 </footer>
 
 </div>
 </div>
 
 <script>
-let studySeconds=600;
-let studyInterval=null;
-let missionDeadline=localStorage.getItem("batmanDeadline");
+/* The five-day countdown starts once, on the first visit in this browser. */
+const MISSION_KEY = "batmanDeadline";
+const TOTAL_TIME_KEY = "batmanTotalVisibleMs";
+const VISITS_KEY = "batmanVisitCount";
 
-function startMission(){
- if(!missionDeadline){
-  missionDeadline=Date.now()+5*24*60*60*1000;
-  localStorage.setItem("batmanDeadline",missionDeadline);
- }
- updateCountdown();
- document.getElementById("countdown").scrollIntoView({behavior:"smooth"});
+let missionDeadline = Number(localStorage.getItem(MISSION_KEY));
+if (!missionDeadline || !Number.isFinite(missionDeadline)) {
+  missionDeadline = Date.now() + 5 * 24 * 60 * 60 * 1000;
+  localStorage.setItem(MISSION_KEY, String(missionDeadline));
 }
 
-function updateCountdown(){
- if(!missionDeadline)return;
- let left=Number(missionDeadline)-Date.now();
- if(left<=0){
-  document.getElementById("countdown").textContent="Mission time is over. The comeback continues!";
-  return;
- }
- let d=Math.floor(left/86400000);
- let h=Math.floor((left%86400000)/3600000);
- let m=Math.floor((left%3600000)/60000);
- document.getElementById("countdown").textContent=
- "Time remaining: "+d+" days, "+h+" hours, "+m+" minutes";
+function updateMissionClock() {
+  let left = Math.max(0, missionDeadline - Date.now());
+  const d = Math.floor(left / 86400000);
+  const h = Math.floor((left % 86400000) / 3600000);
+  const m = Math.floor((left % 3600000) / 60000);
+  const s = Math.floor((left % 60000) / 1000);
+  document.getElementById("days").textContent = String(d);
+  document.getElementById("hours").textContent = String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(s).padStart(2,"0");
+  document.getElementById("missionStatus").textContent = left > 0
+    ? "The mission is active. Your five-day clock started on your first visit."
+    : "The five-day countdown is complete. The comeback continues!";
 }
-setInterval(updateCountdown,30000);
-updateCountdown();
 
-function renderTimer(){
- let min=Math.floor(studySeconds/60);
- let sec=studySeconds%60;
- document.getElementById("timer").textContent=
- String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+/* Count only time while this page is visible, and save it across visits. */
+let totalVisibleMs = Number(localStorage.getItem(TOTAL_TIME_KEY)) || 0;
+let lastTick = Date.now();
+let visitCount = Number(localStorage.getItem(VISITS_KEY)) || 0;
+if (!sessionStorage.getItem("batmanVisitRecorded")) {
+  visitCount += 1;
+  localStorage.setItem(VISITS_KEY, String(visitCount));
+  sessionStorage.setItem("batmanVisitRecorded", "yes");
 }
-function startStudy(){
- if(studyInterval)return;
- if(studySeconds<=0)studySeconds=600;
- document.getElementById("studyMessage").textContent="Stay focused. You've got this.";
- studyInterval=setInterval(()=>{
-  studySeconds--;
-  renderTimer();
-  if(studySeconds<=0){
-   clearInterval(studyInterval);
-   studyInterval=null;
-   document.getElementById("studyMessage").textContent=
-   "Mission accomplished! Take a five-minute break. 🦇";
-   alert("Well done, Batman! Ten minutes completed.");
+function formatDuration(ms) {
+  const totalSeconds = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return String(hours).padStart(2,"0") + ":" +
+         String(minutes).padStart(2,"0") + ":" +
+         String(seconds).padStart(2,"0");
+}
+function renderUsage() {
+  document.getElementById("totalTime").textContent = formatDuration(totalVisibleMs);
+  document.getElementById("visitCount").textContent = String(visitCount);
+}
+function saveUsageTick() {
+  const now = Date.now();
+  if (!document.hidden) {
+    totalVisibleMs += Math.max(0, now - lastTick);
+    localStorage.setItem(TOTAL_TIME_KEY, String(totalVisibleMs));
   }
- },1000);
+  lastTick = now;
+  renderUsage();
 }
-function pauseStudy(){
- clearInterval(studyInterval);
- studyInterval=null;
- document.getElementById("studyMessage").textContent="Session paused.";
+document.addEventListener("visibilitychange", () => {
+  saveUsageTick();
+  lastTick = Date.now();
+});
+window.addEventListener("pagehide", saveUsageTick);
+setInterval(() => {
+  updateMissionClock();
+  saveUsageTick();
+}, 1000);
+updateMissionClock();
+renderUsage();
+
+/* Ten-minute study timer. */
+let studySeconds = 600;
+let studyInterval = null;
+function renderTimer() {
+  const min = Math.floor(studySeconds / 60);
+  const sec = studySeconds % 60;
+  document.getElementById("timer").textContent =
+    String(min).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
 }
-function resetStudy(){
- pauseStudy();
- studySeconds=600;
- renderTimer();
- document.getElementById("studyMessage").textContent="Ready when you are.";
+function startStudy() {
+  if (studyInterval) return;
+  if (studySeconds <= 0) studySeconds = 600;
+  document.getElementById("studyMessage").textContent = "Stay focused. You've got this.";
+  studyInterval = setInterval(() => {
+    studySeconds--;
+    renderTimer();
+    if (studySeconds <= 0) {
+      clearInterval(studyInterval);
+      studyInterval = null;
+      document.getElementById("studyMessage").textContent =
+        "Mission accomplished! Take a five-minute break. 🦇";
+      alert("Well done, Batman! Ten minutes completed.");
+    }
+  }, 1000);
+}
+function pauseStudy() {
+  clearInterval(studyInterval);
+  studyInterval = null;
+  document.getElementById("studyMessage").textContent = "Session paused.";
+}
+function resetStudy() {
+  pauseStudy();
+  studySeconds = 600;
+  renderTimer();
+  document.getElementById("studyMessage").textContent = "Ready when you are.";
 }
 
-const days=document.querySelectorAll(".day");
-days.forEach(day=>day.addEventListener("change",updateProgress));
-function updateProgress(){
- let done=[...days].filter(x=>x.checked).length;
- document.getElementById("progressText").textContent=
- done+" / 5 missions completed";
- document.getElementById("progressBar").style.width=(done/5*100)+"%";
+/* Save checklist progress in this browser. */
+const savedChecks = document.querySelectorAll(".saved-check");
+savedChecks.forEach(check => {
+  check.checked = localStorage.getItem("bat_" + check.dataset.key) === "true";
+  check.addEventListener("change", () => {
+    localStorage.setItem("bat_" + check.dataset.key, String(check.checked));
+    updateProgress();
+  });
+});
+const days = document.querySelectorAll(".day");
+function updateProgress() {
+  const done = [...days].filter(x => x.checked).length;
+  document.getElementById("progressText").textContent =
+    done + " / 5 missions completed";
+  document.getElementById("progressBar").style.width = (done / 5 * 100) + "%";
 }
+updateProgress();
 
-const messages=[
- "Progress is progress, even when nobody notices it.",
- "You are allowed to start small. Just don't stop.",
- "Discipline is built one ordinary day at a time.",
- "Your dreams deserve your patience.",
- "A difficult chapter doesn't mean a bad story.",
- "Rest is not surrender. It's part of the mission."
+const messages = [
+  "Progress is progress, even when nobody notices it.",
+  "You are allowed to start small. Just don't stop.",
+  "Discipline is built one ordinary day at a time.",
+  "Your dreams deserve your patience.",
+  "A difficult chapter doesn't mean a bad story.",
+  "Rest is not surrender. It's part of the mission."
 ];
-function newMessage(){
- let i=Math.floor(Math.random()*messages.length);
- document.getElementById("message").textContent=messages[i];
+function newMessage() {
+  const i = Math.floor(Math.random() * messages.length);
+  document.getElementById("message").textContent = messages[i];
 }
-function showCertificate(){
- document.getElementById("certificate").style.display="block";
- document.getElementById("certificate").scrollIntoView({behavior:"smooth"});
+function showCertificate() {
+  document.getElementById("certificate").style.display = "block";
+  document.getElementById("certificate").scrollIntoView({behavior:"smooth"});
 }
 </script>
 </body>
