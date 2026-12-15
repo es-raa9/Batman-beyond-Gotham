@@ -51,7 +51,11 @@ h1{font-size:clamp(38px,9vw,72px);letter-spacing:5px;margin:15px 0 8px;font-weig
 .award .recipient{font-size:27px;font-weight:bold;margin:20px 0;color:#fff}
 .award p{color:#c2ccd8;line-height:1.7}
 .footer{text-align:center;color:#657386;font-size:10px;letter-spacing:2px;padding:30px 0}
-#introScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#27374d 0%,#101a29 45%,#05080e 100%);transition:opacity .8s ease}
+#introScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background-image:linear-gradient(180deg,rgba(4,8,15,.48),rgba(4,8,15,.82)),url("https://images.hdqwalls.com/download/batman-gotham-knight-hero-4k-zx-3840x2160.jpg");
+  background-size:cover;background-position:center 42%;background-repeat:no-repeat;
+  transition:opacity .8s ease}
+@supports not (background-image:url("https://example.com/image.jpg")){#introScreen{background:radial-gradient(ellipse at 50% 35%,#27374d 0%,#101a29 45%,#05080e 100%)}}
 #introScreen:before{content:"🦇";position:absolute;font-size:min(75vw,430px);color:#d7b56d;opacity:.045;transform:scaleX(1.5);pointer-events:none}
 .intro-content{width:min(100%,430px);position:relative}
 .intro-brand{font-size:12px;letter-spacing:4px;color:var(--gold);margin-bottom:55px}
